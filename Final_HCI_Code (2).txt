@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vibrant Salon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: linear-gradient(135deg, #3a1f0f, #5a321c);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(58,31,15,0.95);
+  border-bottom: 2px solid #c9a84c;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 40px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: #c9a84c; font-size: 22px; letter-spacing: 2px;
+}
+.nav-links { display: flex; gap: 30px; }
+.nav-links a {
+  color: #f5efe0; font-size: 15px; letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: #c9a84c; }
+
+.pg {
+  display: none;
+  min-height: 100vh;
+  position: relative; z-index: 1;
+}
+#home { display: flex; flex-direction: column; }
+.pg:target { display: flex; flex-direction: column; }
+
+.hero {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; color: #f5efe0;
+  letter-spacing: 4px; margin-bottom: 10px;
+}
+.hero .tagline {
+  color: #c9a84c; font-size: 18px;
+  letter-spacing: 5px; margin-bottom: 30px;
+}
+.hero p {
+  color: #d8c3a5; font-size: 16px; max-width: 500px;
+  line-height: 1.8; margin-bottom: 40px;
+}
+
+.section-wrap {
+  flex: 1;
+  padding: 100px 40px 60px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: #c9a84c; font-size: 36px;
+  text-align: center; letter-spacing: 3px; margin-bottom: 10px;
+}
+.section-divider {
+  text-align: center; color: #c9a84c;
+  font-size: 14px; letter-spacing: 6px; margin-bottom: 40px;
+}
+
+.services-grid {
+  display: flex; flex-wrap: wrap;
+  gap: 24px; justify-content: center;
+  max-width: 900px; margin: 0 auto 40px;
+}
+.service-card {
+  background: #efe3c7;
+  border: 2px solid #c9a84c;
+  border-radius: 10px;
+  padding: 30px 40px;
+  text-align: center; width: 240px;
+}
+.service-card .icon { font-size: 36px; margin-bottom: 10px; }
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #3b2a1a; font-size: 18px; margin-bottom: 6px;
+}
+.service-card p { color: #8a6f4d; font-size: 14px; }
+.service-card .price {
+  color: #c9a84c; font-size: 20px;
+  font-weight: 700; margin-top: 10px;
+}
+
+.about-content {
+  max-width: 700px; margin: 0 auto;
+  background: #efe3c7;
+  border: 2px solid #c9a84c;
+  border-radius: 10px; padding: 40px; text-align: center;
+}
+.about-content p {
+  color: #5a321c; font-size: 17px;
+  line-height: 2; margin-bottom: 16px;
+}
+
+.contact-content {
+  max-width: 600px; margin: 0 auto;
+  background: #efe3c7;
+  border: 2px solid #c9a84c;
+  border-radius: 10px; padding: 40px;
+}
+.contact-item {
+  display: flex; align-items: center;
+  gap: 16px; margin-bottom: 20px;
+  color: #3b2a1a; font-size: 16px;
+}
+.contact-item .ci { font-size: 28px; }
+
+.card-wrap {
+  flex: 1;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 100px 20px 40px;
+}
+.card {
+  width: 480px;
+  background: #efe3c7;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  border: 4px solid #c9a84c;
+  box-shadow: 0 0 0 6px rgba(201,168,76,0.2), 0 15px 40px rgba(0,0,0,0.5);
+}
+.card::before, .card::after {
+  content: "✦ ✧ ✦";
+  display: block; font-size: 14px;
+  letter-spacing: 6px; color: #c9a84c; margin: 12px 0;
+}
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; color: #3b2a1a;
+  margin-bottom: 4px; letter-spacing: 1px;
+}
+.card .sub {
+  letter-spacing: 3px; font-size: 12px;
+  color: #8a6f4d; margin-bottom: 18px;
+}
+
+.btn {
+  display: block;
+  width: 100%; padding: 13px;
+  margin: 7px 0; border-radius: 4px;
+  border: none;
+  background: linear-gradient(to right, #5a321c, #3a1f0f);
+  color: #f5efe0;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 2px; font-size: 14px;
+  cursor: pointer; transition: 0.3s;
+  text-decoration: none; text-align: center;
+}
+.btn:hover { background: linear-gradient(to right, #c9a84c, #e8c97a); color: #3b2a1a; }
+.btn-back {
+  background: transparent;
+  border: 1px solid #c9a84c;
+  color: #3b2a1a; margin-top: 8px;
+}
+.btn-back:hover { background: #c9a84c; color: #3b2a1a; }
+.hero-btn {
+  display: inline-block;
+  padding: 16px 50px;
+  background: linear-gradient(to right, #c9a84c, #e8c97a);
+  color: #3b2a1a;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; letter-spacing: 3px;
+  border: none; border-radius: 4px;
+  cursor: pointer; transition: 0.3s;
+  text-decoration: none;
+}
+.hero-btn:hover { opacity: 0.85; }
+
+input[type=text], input[type=password], input[type=number],
+input[type=date], input[type=time] {
+  width: 100%; padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #c9a84c;
+  border-radius: 5px;
+  background: #fffaf0;
+  font-family: inherit; font-size: 14px;
+}
+
+.pw-wrap { position: relative; width: 100%; margin: 6px 0; }
+.pw-wrap input[type=password],
+.pw-wrap input[type=text] { margin: 0; width: 100%; padding-right: 40px; }
+.pw-toggle { display: none; }
+.pw-eye-label {
+  position: absolute; right: 10px; top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer; font-size: 18px;
+  color: #8a6f4d; user-select: none;
+}
+
+.pw-toggle:checked ~ .pw-text  { display: block; }
+.pw-toggle:checked ~ .pw-hide  { display: none; }
+.pw-toggle:not(:checked) ~ .pw-text { display: none; }
+.pw-toggle:not(:checked) ~ .pw-hide { display: block; }
+.pw-toggle:checked ~ .pw-eye-label::after  { content: "🙈"; }
+.pw-toggle:not(:checked) ~ .pw-eye-label::after { content: "👁️"; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+th { background: #5a321c; color: white; padding: 8px; }
+td { padding: 8px; border-bottom: 1px solid #d8c3a5; }
+tr:hover { background: #f1e6d6; }
+
+.receipt-box {
+  background: #fff8e6;
+  border: 2px dashed #c9a84c;
+  border-radius: 8px;
+  padding: 15px; margin: 10px 0;
+  text-align: left; line-height: 2; font-size: 14px;
+}
+
+.pass-display {
+  background: #fff8e6;
+  border: 1px dashed #c9a84c;
+  border-radius: 6px;
+  padding: 10px 14px; margin: 8px 0;
+  text-align: left; font-size: 13px;
+  color: #5a321c; line-height: 1.8;
+}
+.pass-display span { font-weight: bold; color: #3b2a1a; }
+
+.info-box {
+  background: #fff3cd;
+  border: 1px solid #c9a84c;
+  border-radius: 6px;
+  padding: 10px 14px; margin: 8px 0;
+  font-size: 13px; color: #5a321c;
+  text-align: left; line-height: 1.8;
+}
+
+.note { color: #8a6f4d; font-size: 12px; margin-top: 6px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">✦ Vibrant Salon</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="pg" id="home">
+  <div class="hero">
+    <div style="color:#c9a84c;letter-spacing:6px;font-size:13px;margin-bottom:14px;">✦ ✧ ✦</div>
+    <h1>Vibrant Salon</h1>
+    <div class="tagline">BEAUTY · ELEGANCE · CARE</div>
+    <p>Experience the finest hair and beauty treatments in a warm, vintage-inspired setting. Your beauty is our passion.</p>
+    <a href="#roleSelect" class="hero-btn">Book an Appointment</a>
+  </div>
+</div>
+
+<div class="pg" id="services">
+  <div class="section-wrap">
+    <div class="section-title">Our Services</div>
+    <div class="section-divider">✦ ✧ ✦</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">✂️</div>
+        <h3>Haircut</h3>
+        <p>Style your hair with the perfect suit of you.</p>
+        <div class="price">₱100</div>
+      </div>
+      <div class="service-card">
+        <div class="icon">🦶</div>
+        <h3>Foot Massage</h3>
+        <p>Relaxing foot massage to relieve stress to your body.</p>
+        <div class="price">₱200</div>
+      </div>
+      <div class="service-card">
+        <div class="icon">🧖</div>
+        <h3>Facial Washing</h3>
+        <p>A facial that cleans and refreshes your skin.</p>
+        <div class="price">₱300</div>
+      </div>
+    </div>
+    <div style="text-align:center;">
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="about">
+  <div class="section-wrap">
+    <div class="section-title">About Us</div>
+    <div class="section-divider">✦ ✧ ✦</div>
+    <div class="about-content">
+      <p>Welcome to <strong>Vibrant Salon</strong> — A peaceful place for beauty and relaxation in a heart of city.</p>
+      <p>Our salon was created with a love for beauty and designed to make you feel comfortable and relaxed.</p>
+      <p>Every visit is special for you.</p>
+      <p style="color:#c9a84c;letter-spacing:2px;font-size:15px;">✦ Beauty is not a luxury — it's a lifestyle. ✦</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="contact">
+  <div class="section-wrap">
+    <div class="section-title">Contact Us</div>
+    <div class="section-divider">✦ ✧ ✦</div>
+    <div class="contact-content">
+      <div class="contact-item"><span class="ci">📍</span><span>123 Elegance Street, CDO City, PH 1000</span></div>
+      <div class="contact-item"><span class="ci">📞</span><span>+63 912 345 6789</span></div>
+      <div class="contact-item"><span class="ci">📧</span><span>hello@vibrantsalon.ph</span></div>
+      <div class="contact-item"><span class="ci">🕐</span><span>Mon – Thurs: 10:00 AM – 5:00 PM</span></div>
+      <div class="contact-item"><span class="ci">📘</span><span>facebook.com/VibrantSalonPH</span></div>
+      <div style="margin-top:20px;text-align:center;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="roleSelect">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Choose Role</h2>
+      <a href="#adminLogin" class="btn">🔐 1. Admin Login</a>
+      <a href="#clientLogin" class="btn">👤 2. Client Login</a>
+      <a href="#home" class="btn btn-back">❌ 3. Exit</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="adminLogin">
+  <div class="card-wrap">
+    <div class="card" id="adminLoginCard">
+      <h2>Admin Login</h2>
+
+      <div class="pw-wrap">
+        <input class="pw-toggle" type="checkbox" id="eyeAdmin">
+        <input class="pw-hide admin-pw" type="password"
+               placeholder="Enter Admin Password"
+               pattern="admin123"
+               required>
+        <input class="pw-text admin-pw" type="text"
+               placeholder="Enter Admin Password"
+               pattern="admin123"
+               required>
+        <label class="pw-eye-label" for="eyeAdmin"></label>
+      </div>
+
+      <a href="#adminMenu" class="btn go-btn" style="background:linear-gradient(to right,#4b1b03,#8b530b);"> Login</a>
+
+      <a href="#roleSelect" class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="adminMenu">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Admin Menu</h2>
+      <a href="#addService"    class="btn">1. Add Services</a>
+      <a href="#viewBookings"  class="btn">2. View Client Bookings</a>
+      <a href="#viewServices"  class="btn">3. View Services</a>
+      <a href="#deleteService" class="btn">4. Delete Services</a>
+      <a href="#cancelBooking" class="btn">5. Cancel Booking</a>
+      <a href="#updateService" class="btn">6. Update Services</a>
+      <a href="#editBooking"   class="btn">7. Edit Client Booking</a>
+      <a href="#roleSelect"    class="btn btn-back">8. Back</a>
+    </div>
+  </div>
+</div>
+<div class="pg" id="addService">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Add Service</h2>
+      <input type="text"   placeholder="Service Name">
+      <input type="number" placeholder="Price (₱)">
+      <a href="#addService" class="btn">Add Service</a>
+      <a href="#adminMenu"  class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="viewServices">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Service List</h2>
+      <table>
+        <tr><th>#</th><th>Service</th><th>Price</th></tr>
+        <tr><td>1</td><td>Haircut</td><td>₱100</td></tr>
+        <tr><td>2</td><td>Foot Massage</td><td>₱200</td></tr>
+        <tr><td>3</td><td>Facial Waxing</td><td>₱300</td></tr>
+      </table>
+      <a href="#adminMenu" class="btn btn-back" style="margin-top:14px;">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="deleteService">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Delete Service</h2>
+      <table>
+        <tr><th>#</th><th>Service</th><th>Price</th><th>Action</th></tr>
+        <tr><td>1</td><td>Haircut</td><td>₱100</td><td><a href="#deleteService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Delete</a></td></tr>
+        <tr><td>2</td><td>Foot Massage</td><td>₱200</td><td><a href="#deleteService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Delete</a></td></tr>
+        <tr><td>3</td><td>Facial Waxing</td><td>₱300</td><td><a href="#deleteService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Delete</a></td></tr>
+      </table>
+      <a href="#adminMenu" class="btn btn-back" style="margin-top:14px;">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="updateService">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Update Service</h2>
+      <table>
+        <tr><th>#</th><th>Service</th><th>Price</th><th>Action</th></tr>
+        <tr><td>1</td><td>Haircut</td><td>₱100</td><td><a href="#updateService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+        <tr><td>2</td><td>Foot Massage</td><td>₱200</td><td><a href="#updateService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+        <tr><td>3</td><td>Facial Waxing</td><td>₱300</td><td><a href="#updateService" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <input type="text"   placeholder="New Service Name">
+        <input type="number" placeholder="New Price (₱)">
+        <a href="#updateService" class="btn">Update Services</a>
+      </div>
+      <a href="#adminMenu" class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="viewBookings">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Client Bookings</h2>
+      <table>
+        <tr><th>#</th><th>Client</th><th>Service</th><th>Date</th><th>Time</th></tr>
+        <tr><td>1</td><td>Maria</td><td>Haircut</td><td>2026-04-10</td><td>10:00 AM</td></tr>
+        <tr><td>2</td><td>Ana</td><td>Foot Massage</td><td>2026-04-11</td><td>2:00 PM</td></tr>
+        <tr><td>3</td><td>Jose</td><td>Facial Waxing</td><td>2026-04-12</td><td>3:30 PM</td></tr>
+      </table>
+      <a href="#adminMenu" class="btn btn-back" style="margin-top:14px;">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="cancelBooking">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Cancel Booking</h2>
+      <table>
+        <tr><th>#</th><th>Client</th><th>Service</th><th>Date</th><th>Action</th></tr>
+        <tr><td>1</td><td>Maria</td><td>Haircut</td><td>2026-04-10</td><td><a href="#cancelBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Cancel</a></td></tr>
+        <tr><td>2</td><td>Ana</td><td>Foot Massage</td><td>2026-04-11</td><td><a href="#cancelBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Cancel</a></td></tr>
+        <tr><td>3</td><td>Jose</td><td>Facial Waxing</td><td>2026-04-12</td><td><a href="#cancelBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#8b0000,#b71c1c);">Cancel</a></td></tr>
+      </table>
+      <a href="#adminMenu" class="btn btn-back" style="margin-top:14px;">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="editBooking">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Edit Client Booking</h2>
+      <table>
+        <tr><th>#</th><th>Client</th><th>Service</th><th>Date</th><th>Action</th></tr>
+        <tr><td>1</td><td>Maria</td><td>Haircut</td><td>2026-04-10</td><td><a href="#editBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+        <tr><td>2</td><td>Ana</td><td>Foot Massage</td><td>2026-04-11</td><td><a href="#editBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+        <tr><td>3</td><td>Jose</td><td>Facial Waxing</td><td>2026-04-12</td><td><a href="#editBooking" class="btn" style="width:auto;padding:5px 12px;font-size:12px;background:linear-gradient(to right,#1a5276,#2980b9);">Edit</a></td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <input type="text" placeholder="Client Name">
+        <input type="text" placeholder="Service">
+        <input type="date">
+        <input type="time">
+        <a href="#editBooking" class="btn">Edit Client Booking</a>
+      </div>
+      <a href="#adminMenu" class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="clientLogin">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Client Login</h2>
+      <div class="sub">SIGN UP AND SIGN IN</div>
+      <a href="#signup"     class="btn">1. Sign Up</a>
+      <a href="#signin"     class="btn">2. Sign In</a>
+      <a href="#roleSelect" class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="signup">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Sign Up</h2>
+      <input type="text" placeholder="Username">
+      <div class="pw-wrap">
+        <input class="pw-toggle" type="checkbox" id="eyeSignup">
+        <input class="pw-hide" type="password" placeholder="Password">
+        <input class="pw-text" type="text"     placeholder="Password">
+        <label class="pw-eye-label" for="eyeSignup"></label>
+      </div>
+      <a href="#signupSuccess" class="btn">Register</a>
+      <a href="#clientLogin"   class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="signupSuccess">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Sign Up</h2>
+      <div class="pass-display">
+        ✅ Registered successfully!<br>
+      </div>
+      <a href="#signin"      class="btn" style="margin-top:12px;">Go to Sign In</a>
+      <a href="#clientLogin" class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="signin">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Sign In</h2>
+      <div class="pass-display">
+      </div>
+      <input type="text" placeholder="Username">
+      <div class="pw-wrap">
+        <input class="pw-toggle" type="checkbox" id="eyeSignin">
+        <input class="pw-hide" type="password" placeholder="Password">
+        <input class="pw-text" type="text"     placeholder="Password">
+        <label class="pw-eye-label" for="eyeSignin"></label>
+      </div>
+      <a href="#bookingForm"  class="btn">Login</a>
+      <a href="#clientLogin"  class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="bookingForm">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Set Appointment</h2>
+      <label style="color:#5a321c;font-size:13px;letter-spacing:1px;display:block;margin-top:8px;">Date:</label>
+      <input type="date">
+      <label style="color:#5a321c;font-size:13px;letter-spacing:1px;display:block;margin-top:4px;">Time:</label>
+      <input type="time">
+      <a href="#serviceSelect" class="btn" style="margin-top:10px;">Next: Choose Service ➡</a>
+      <a href="#clientLogin"   class="btn btn-back">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="serviceSelect">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Choose a Service</h2>
+      <table>
+        <tr><th>#</th><th>Service</th><th>Price</th><th>Action</th></tr>
+        <tr><td>1</td><td>Haircut</td><td>₱100</td><td><a href="#receiptHaircut" class="btn" style="width:auto;padding:5px 12px;font-size:12px;">Select</a></td></tr>
+        <tr><td>2</td><td>Foot Massage</td><td>₱200</td><td><a href="#receiptMassage" class="btn" style="width:auto;padding:5px 12px;font-size:12px;">Select</a></td></tr>
+        <tr><td>3</td><td>Facial Waxing</td><td>₱300</td><td><a href="#receiptFacial" class="btn" style="width:auto;padding:5px 12px;font-size:12px;">Select</a></td></tr>
+      </table>
+      <a href="#bookingForm" class="btn btn-back" style="margin-top:14px;">Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="receiptHaircut">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Receipt &amp; Payment</h2>
+      <div class="receipt-box">
+        <strong>Service:</strong> Haircut<br>
+        <strong>Price:</strong> ₱100<br>
+        <strong>Date:</strong> (your selected date)<br>
+        <strong>Time:</strong> (your selected time)
+      </div>
+      <input type="number" placeholder="Enter Payment Amount (₱)">
+      <a href="#confirmPage" class="btn">✅ Confirm Booking</a>
+      <a href="#serviceSelect" class="btn btn-back">Cancel</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="receiptMassage">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Receipt &amp; Payment</h2>
+      <div class="receipt-box">
+        <strong>Service:</strong> Foot Massage<br>
+        <strong>Price:</strong> ₱200<br>
+        <strong>Date:</strong> (your selected date)<br>
+        <strong>Time:</strong> (your selected time)
+      </div>
+      <input type="number" placeholder="Enter Payment Amount (₱)">
+      <a href="#confirmPage" class="btn">✅ Confirm Booking</a>
+      <a href="#serviceSelect" class="btn btn-back">Cancel</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="receiptFacial">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>Receipt &amp; Payment</h2>
+      <div class="sub">CONFIRM YOUR BOOKING</div>
+      <div class="receipt-box">
+        <strong>Service:</strong> Facial Washing<br>
+        <strong>Price:</strong> ₱300<br>
+        <strong>Date:</strong> (your selected date)<br>
+        <strong>Time:</strong> (your selected time)
+      </div>
+      <input type="number" placeholder="Enter Payment Amount (₱)">
+      <a href="#confirmPage" class="btn">✅ Confirm Booking</a>
+      <a href="#serviceSelect" class="btn btn-back">Cancel</a>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="confirmPage">
+  <div class="card-wrap">
+    <div class="card">
+      <h2>✅ Appointment Confirmed!</h2>
+      <div class="sub">BOOKING SUCCESSFUL</div>
+      <div class="receipt-box">
+        <strong>Client:</strong> Client<br>
+        <strong>Service:</strong> Selected Service<br>
+        <strong>Payment:</strong> ₱ Paid<br>
+        <strong>Change:</strong> ₱ Change<br>
+        <strong>Date:</strong> Selected Date<br>
+        <strong>Time:</strong> Selected Time
+      </div>
+      <a href="#home"       class="btn">🏠 Back to Home</a>
+      <a href="#roleSelect" class="btn btn-back">Choose Role</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
